@@ -1,0 +1,894 @@
+/* styles.css */
+
+:root {
+  --primario: #ffde59;
+  --gris-claro: #f8f9fa;
+  --gris-medio: #dee2e6;
+  --texto: #343a40;
+  --sombra: rgba(0, 0, 0, 0.1);
+
+  /* Variables para los botones de galería/enlaces */
+  --borderColor: #ffde59; /* Color del borde y texto principal */
+  --backgroundColor: #ffde59; /* Color de fondo para botones (no transparente si es #ffde59) */
+  --textColor: #000; /* Color de texto para los botones, si necesitas uno específico */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.logo-titulo {
+  text-align: center;
+  margin: 10px 0;
+}
+
+.logo-img {
+  width: 150px;
+  height: 150px;
+  background-color: white;
+  padding: 10px;
+  object-fit: contain;
+}
+
+.buscador {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 2px;
+  box-shadow: 0 2px 50px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Campo de búsqueda */
+#query {
+  flex-grow: 1;
+  max-width: 300px; /* Limita el ancho del input de búsqueda */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+}
+  
+.buscador input[type="text"] {
+  flex-grow: 1;
+  min-width: 250px;
+  max-width: 400px;
+  /* La clave está en unificar este padding con el de tus botones */
+  padding: 10px 15px; /* Unifica el padding con el de los botones */
+  font-size: 14px;
+  border: 1px solid var(--gris-medio);
+  border-radius: 2px;
+  box-shadow: 0 2px 5px var(--sombra);
+  outline-offset: 2px;
+}
+   .buscador button {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+  flex-shrink: 0;
+}
+    .buscador button:hover {
+      background-color: black;
+      color: white;
+    }
+
+    .buscador button.activo {
+    background-color: #0056b3; 
+}
+
+.buscador button,
+.buscador input,
+.search-operacion,
+#btn-voz,
+#btn-buscar,
+#btn-todos {
+    font-family: 'Inter', sans-serif;
+}
+
+ #mainFilterButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+#mainFilterButtons button.activo {
+  background-color: #077234;
+  color: white;
+  width: auto;
+  min-width: 120px;
+}
+
+#resultados {
+   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+#admin-propiedades-list {
+    display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+#btn-logout,
+#btn-show-admin-list {
+    text-decoration: none;
+}
+
+
+.imagen-propiedad {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 2px;
+  background-color: #eee;
+  margin-bottom: 8px;
+}
+
+.contenido-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0px;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.tarjeta-base {
+  background-color: #fff;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 5px;
+  margin-bottom: 5px;
+  max-width: 200px;
+  display: flex;
+  flex-direction:column;
+  gap: 5px;
+}
+
+.tarjeta-base:hover {
+  transform: scale(1.02);
+}
+
+.etiqueta {
+  background: var(--primario);
+  color: #000;
+  font-weight: bold;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 2px;
+  display: inline-block;
+  margin: 6px auto 0;
+}
+
+.tarjeta-base h3, /* Cambiado de .tarjeta h3 */
+.tarjeta-publicada h3 {
+  margin: 6px 0 4px;
+  font-size: 1.1rem;
+  color: var(--primario);
+}
+
+.tarjeta-base p, /* Cambiado de .tarjeta p */
+.tarjeta-publicada p {
+  margin: 1px 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.tarjeta-base a, /* Cambiado de .tarjeta a */
+.tarjeta-publicada a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.btn-whatsapp {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+  box-sizing: border-box;
+}
+
+.btn-whatsapp img {
+  margin-top: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.tarjeta-publicada .btn-whatsapp {
+  margin-top: 6px;
+}
+
+.tarjeta-publicada .btn-whatsapp img {
+  width: 28px;
+  height: 28px;
+}
+
+
+.boton-publicar {
+  cursor: pointer;
+  color: #555555;
+  text-decoration: underline;
+  text-align: center;
+  margin: 20px 0;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+form {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 2em;
+  background-color: #f9f9f9;
+  border-radius: 2px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 1em;
+}
+
+form input,
+form textarea,
+form select { /* Añadido 'form select' para consistencia */
+  width: 100%;
+  padding: 0.75em;
+  margin-bottom: 1em;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+form button {
+  background-color: var(--primario);
+  color: #555555;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  padding: 0.75em;
+  width: 100%;
+  border: none;
+  border-radius: 2px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #1ebc59; /* Manteniendo tu hover verde para el formulario */
+}
+
+.tarjeta-publicada {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  height: 100px;
+  text-align: center;
+}
+
+.tarjeta-publicada h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.tarjeta-publicada p {
+  font-size: 0.85rem;
+  margin: 0.3rem 0;
+}
+
+.agente-publicado {
+  background-color: #ffde59;
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  margin-top: 10px;
+  font-weight: 400;
+  font-size: 0.9rem;
+  border-radius: 2px;
+  color: #333;
+  width: fit-content;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.9);
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s forwards;
+}
+
+.modal-content-wrapper {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#modalImage {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  margin: auto;
+}
+
+.close-button {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  transition: 0.3s;
+  cursor: pointer;
+  z-index: 1001;
+  text-shadow: 0 0 5px rgba(0,0,0,0.7);
+}
+
+.close-button:hover,
+.close-button:focus {
+  color: #bbb;
+  text-decoration: none;
+}
+
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 25px;
+  transition: 0.6s ease;
+  user-select: none;
+  background-color: rgba(0,0,0,0.5);
+  border-radius: 2px;
+}
+
+.prev {
+  left: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.next {
+  right: 0;
+  border-radius: 0 3px 3px 0;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+.admin-acciones {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  gap: 8px;
+}
+
+.admin-acciones button {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  background-color: var(--primario, #007bff);
+  color: white;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.admin-acciones button:hover {
+  background-color: #0056b3;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Considera si quieres un tema claro/oscuro completo. Por ahora, estos valores se repiten en :root. */
+@media (prefers-color-scheme: light) {
+  /* Si necesitas que los colores de los botones cambien en modo claro, redefínelos aquí. */
+}
+
+.btn-ver-galeria, .link-ver-galeria {
+  color: var(--textColor);
+  background-color: var(--backgroundColor);
+  padding: 8px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1px solid var(--borderColor);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-size: 0.9em;
+  width: fit-content;
+  margin-top: 15px;
+}
+
+.btn-ver-galeria:hover {
+  background-color: var(--borderColor);
+  color: #fff;
+}
+
+.btn-ver-galeria:focus {
+  outline: 2px solid var(--borderColor);
+  outline-offset: 1px;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .buscador {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .buscador input {
+    width: 90%;
+  }
+
+  .buscador button {
+    min-width: 140px;
+  }
+
+  .tarjeta-base {
+    width: 90%;
+  }
+
+  #lista-propiedades {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.6rem;
+    padding: 20px 10px;
+  }
+
+  .buscador {
+    padding: 15px;
+  }
+
+  .buscador input {
+    width: 95%;
+  }
+
+  .buscador button {
+    min-width: 160px;
+  }
+
+  .tarjeta-base {
+    width: 100%;
+    padding: 15px;
+  }
+
+  #lista-propiedades {
+    grid-template-columns: 1fr;  }
+}
+
+/* Contenedor principal para el layout de 3 columnas */
+.contenedor-columnas {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 1400px; /* Ajustado para pantallas más grandes */
+  margin: 20px auto;
+  gap: 50px;
+}
+
+/* Estilos para las barras laterales */
+.barra-lateral {
+  flex-basis: 250px; /* Ancho fijo para las barras laterales */
+  flex-shrink: 0; /* Evita que se encojan */
+  flex-grow: 0; /* Evita que crezcan */
+}
+/* Estilos para el contenido principal */
+.contenido-principal {
+  flex-grow: 1; /* Permite que el contenido principal ocupe todo el espacio restante */
+  min-width: 0; /* Asegura que el contenido pueda ajustarse */
+}
+/* Estilo genérico para todos los espacios de anuncio */
+.espacio-anuncio {
+    background-color: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    padding: 0px;
+    margin-bottom: 20px;
+    text-align: center;
+    border-radius: 2px;
+    overflow: hidden;
+    border-radius: 3px;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Estiliza las imágenes dentro de los contenedores de anuncios para que llenen el espacio correctamente */
+.espacio-anuncio img {
+    display: block; /* Esto ayuda a eliminar el espacio de las imágenes en línea */
+    margin-bottom: 0 !important;
+    max-width: 100%;
+    height: auto;
+    display: block; /* Elimina cualquier espacio adicional debajo de la imagen */
+}
+
+
+/* Media query para pantallas más pequeñas: apila las columnas */
+@media (max-width: 1024px) {
+    .contenedor-columnas {
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+        gap: 0;
+    }
+
+    .barra-lateral {
+        width: 100%;
+        order: 2;
+        padding: 10px 0;
+    }
+    .barra-lateral.izquierda { order: 2; }
+    .barra-lateral.derecha { order: 3; }
+
+    .contenido-principal {
+        width: 100%;
+        order: 1;
+    }
+
+    /* En pantallas más pequeñas, podrías querer mostrar un banner horizontal en las barras laterales */
+    .barra-lateral .espacio-anuncio img {
+        max-width: 320px;
+        height: auto;
+        margin: 0 auto;
+    }
+}
+/* Ocultar anuncios verticales grandes en móviles para evitar scroll horizontal */
+@media (max-width: 768px) {
+    .barra-lateral .espacio-anuncio img[src*="160x600"] {
+        display: none;
+    }
+}
+
+
+/* --- Estilos para las tarjetas de propiedades (para el home y el admin) --- */
+.tarjeta-propiedad {
+    display: flex;
+    flex-direction: column;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: white;
+    /* Ajustado para flexbox */
+    width: calc(33.333% - 16px);
+}
+
+.tarjeta-propiedad:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta-propiedad img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.info-propiedad {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.info-propiedad h3 {
+    margin-top: 0;
+    font-size: 1.2em;
+    color: var(--texto);
+}
+
+.info-propiedad p {
+    margin: 5px 0;
+    color: var(--texto);
+}
+
+.botones-tarjeta {
+    display: flex;
+    gap: 8px;
+    margin-top: auto; /* Empuja los botones hacia la parte inferior */
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.botones-tarjeta button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 2px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    flex: 1 1 auto;
+    min-width: 100px;
+}
+
+.btn-editar {
+    background-color: #f8f9fa;
+    color: black;
+}
+
+.btn-editar:hover {
+    background-color: #ffde59;
+}
+
+.btn-eliminar {
+    background-color: #f8f9fa;
+    color: black;
+}
+
+.btn-eliminar:hover {
+    background-color: #c82333;
+}
+
+.btn-publicar {
+    background-color: #f8f9fa;
+    color: black;
+}
+
+.btn-publicar:hover {
+    background-color: #0069d9;
+}
+
+.btn-estado {
+    background-color: #f8f9fa;
+    color: black;
+}
+
+.btn-estado:hover {
+    background-color: #1ebc59;
+}
+
+.btn-ocultar {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-ocultar:hover {
+    background-color: #5a6268;
+}
+
+/* Estilos para el contenedor de información del usuario */
+#user-info {
+    display: flex; /* Ya lo tenías, lo mantenemos para centrar y alinear */
+    justify-content: center;
+    align-items: center; /* Centra los elementos verticalmente */
+    gap: 15px; /* Crea un espacio uniforme entre los elementos (avatar, nombre, botón) */
+    flex-wrap: wrap;
+    background-color: #ffffff; /* Un fondo blanco para que resalte */
+    border: 1px solid var(--gris-medio); /* Un borde sutil para definir el área */
+    border-radius: 10px; /* Borde redondeado para un look moderno */
+    padding: 8px 20px; /* Espacio interior para que los elementos no estén pegados a los bordes */
+    box-shadow: 0 4px 8px var(--sombra); /* Sombra suave para darle profundidad */
+    transition: transform 0.2s ease-in-out; /* Una transición para un efecto hover suave */
+}
+
+/* Efecto al pasar el mouse por encima */
+#user-info:hover {
+    transform: translateY(-2px); /* Mueve ligeramente el elemento hacia arriba */
+    box-shadow: 0 6px 12px var(--sombra); /* Aumenta la sombra */
+}
+
+/* Estilo para el nombre de usuario */
+#username-display {
+    font-weight: 600; /* Texto en negrita para que se distinga */
+    color: var(--texto); /* Usa el color de texto de tu tema */
+    font-size: 1em;
+    margin: 0; /* Elimina cualquier margen predeterminado */
+}
+
+/* Estilo para el botón de 'Cerrar sesión' */
+#btn-logout {
+    padding: 8px 15px;
+    background-color: #188d49; /* Un color distintivo para la acción de 'logout' */
+    color: white;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 400;
+    transition: background-color 0.2s;
+}
+
+#btn-logout:hover {
+    background-color: #f12f03; /* Un tono más oscuro al pasar el mouse */
+}
+
+/* Estilo para el botón de mostrar la sección de administración */
+#btn-show-admin-list {
+    padding: 8px 15px; /* Similar al de logout */
+    background-color: var(--primario); /* Tu color primario */
+    color: var(--texto); /* Tu color de texto */
+    font-weight: 400;
+    border: none;
+    border-radius: 2px; /* Borde redondeado */
+    cursor: pointer;
+    font-size: 0.9em; /* Similar al de logout */
+    transition: background-color 0.2s, transform 0.2s;
+    box-shadow: 0 2px 4px var(--sombra); /* Sombra suave para un look 3D */
+}
+
+#btn-show-admin-list:hover {
+    background-color: #ffc926; /* Un tono un poco más oscuro al pasar el mouse */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px var(--sombra);
+}
+
+#btn-show-admin-list:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px var(--sombra);
+}
+
+/* Estilos para los botones de la sección de información del usuario y del menú de administración */
+.btn-info-primary {
+    background-color: #0056b3; /* Color azul, puedes ajustarlo */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-weight: 400;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-info-primary:hover {
+    background-color: #079ac7; /* Un azul más oscuro al pasar el mouse */
+}
+
+/* --- Estilos para la versión móvil (máximo 768px de ancho) --- */
+@media (max-width: 768px) {
+    /* Cambia la dirección del contenedor principal a columna */
+    .contenedor-columnas {
+        flex-direction: column;
+        align-items: center;
+        gap: 0; /* o un valor pequeño si lo prefieres */
+    }
+
+    /* Estilos compartidos para ambas barras laterales */
+    .barra-lateral {
+        width: 100%;
+        display: block;
+        text-align: center;
+        margin-bottom: 0; /* Establece el margen inferior a cero */
+    }
+
+    /* Propiedades únicas para la barra lateral izquierda */
+    .barra-lateral.izquierda {
+        order: 1; /* Muestra el primer anuncio al principio */
+    }
+
+    /* Propiedades únicas para la barra lateral derecha */
+    .barra-lateral.derecha {
+        order: 4; /* Muestra el segundo anuncio al final */
+    }
+
+    .buscador {
+        order: 2;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+    }
+
+    .resultados-grid-container {
+        order: 3;
+        width: 100%;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+    
+    .resultados-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .buscador {
+        /* ... otros estilos ... */
+        flex-wrap: wrap; /* Asegura que los elementos se envuelvan si es necesario */
+    }
+
+    .buscador button {
+        flex-grow: 1; /* Esto hace que los botones compartan el espacio por igual */
+        margin: 5px; /* Opcional: añade un poco de espacio entre ellos */
+    }
+    
+    #query {
+        flex-grow: 1; /* El input también crecerá para ocupar espacio */
+        width: 100%; /* El input de búsqueda se expandirá en una nueva línea */
+    }
+
+}
+
+/* === ESTILOS PARA EL CARRUSEL EN EL FORMULARIO DE EDICIÓN === */
+
+#imagen-preview {
+    max-width: 450px;
+    height: 300px; /* Tamaño fijo para que todas las imágenes tengan la misma altura */
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden; /* Esto es crucial para que las imágenes no se salgan */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#imagen-preview .mySlides {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+#imagen-preview .prev,
+#imagen-preview .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    transition: 0.6s ease;
+    user-select: none;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+#imagen-preview .next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+#imagen-preview .prev:hover,
+#imagen-preview .next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}

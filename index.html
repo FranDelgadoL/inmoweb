@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buscador de Propiedades</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <h1 class="logo-titulo">
+    <img src="images/bip1.png" alt="Logo" class="logo-img" />
+  </h1>
+
+  <header>
+    
+  </header>
+
+  <div class="contenedor-columnas">
+    <aside class="barra-lateral izquierda">
+      <div id="anuncio-lateral-izquierda" class="espacio-anuncio">
+  <img src="images/publi1.jpg" alt="Anuncio Lateral Izquierda">
+</div>
+    </aside>
+
+    <div class="buscador">
+    <div id="mainFilterButtons">
+        <button class="search-operacion" data-value="venta">Venta</button>
+        <button class="search-operacion" data-value="alquiler">Alquiler</button>
+        <button id="btn-voz" onclick="activarVoz()">🎤 Hablar</button>
+        <input type="text" id="query" placeholder="Buscar por ciudad, barrio, tipo..." />
+        <button id="btn-buscar" onclick="buscar()">Buscar</button>
+        <button id="btn-todos" data-value="todos">Todos</button>
+    </div>
+</div>
+
+
+
+    <aside class="barra-lateral derecha">
+      <div id="anuncio-lateral-derecha" class="espacio-anuncio">
+  <img src="images/publi2.jpg" alt="Anuncio Lateral Derecha">
+</div>
+    </aside>
+
+  </div>
+
+  <main class="contenido-principal">
+    
+    <div id="admin-section" style="display: none;">
+    <h2 id="admin-title">Mis Propiedades</h2>
+    
+
+    <div id="admin-form-container" style="display: none;">
+        <h3 id="form-title">Cargar Nueva Propiedad</h3>
+        <div id="imagen-preview" class="slider-container"></div>
+        <form id="admin-form">
+                <input type="hidden" id="propiedad-id" name="id">
+                <input type="text" id="propiedad-titulo" name="titulo" placeholder="Título" required>
+                <textarea id="propiedad-descripcion" name="descripcion" placeholder="Descripción" required></textarea>
+                <input type="text" id="propiedad-direccion" name="direccion" placeholder="Dirección" required>
+                <input type="text" id="propiedad-barrio" name="barrio" placeholder="Barrio">
+                <input type="text" id="propiedad-ciudad" name="ciudad" placeholder="Ciudad" required>
+                <input type="number" id="propiedad-precio" name="precio" placeholder="Precio" required>
+                <select id="propiedad-moneda" name="moneda" required>
+                    <option value="USD">USD</option>
+                    <option value="PYG">PYG</option>
+                </select>
+                <select id="propiedad-tipo" name="tipo" required>
+                    <option value="departamento">Departamento</option>
+                    <option value="casa">Casa</option>
+                    <option value="terreno">Terreno</option>
+                    <option value="galpon">Galpón</option>
+                    <option value="local">Local</option>
+                </select>
+                <select id="propiedad-operacion" name="operacion" required>
+                    <option value="venta">Venta</option>
+                    <option value="alquiler">Alquiler</option>
+                </select>
+                <input type="text" id="propiedad-whatsapp" name="whatsapp" placeholder="Número de WhatsApp">
+                <input type="text" id="propiedad-latitud" name="latitud" placeholder="Latitud">
+                <input type="text" id="propiedad-longitud" name="longitud" placeholder="Longitud">
+                <input type="text" id="propiedad-email" name="email" placeholder="Correo electrónico de contacto">
+                <select id="propiedad-estado" name="estado" required>
+                    <option value="disponible">Disponible</option>
+                    <option value="vendida">Vendida</option>
+                    <option value="alquilada">Alquilada</option>
+                </select>
+                <input type="file" id="propiedad-imagenes" name="imagenes" multiple accept="image/*">
+                
+                <input type="hidden" id="original-images-data">
+
+                <button type="submit" id="btn-guardar-propiedad">Guardar Propiedad</button>
+                <button type="button" id="btn-cancelar" onclick="cancelarEdicion()">Cancelar</button>
+            </form>
+        </div>
+        
+        <div id="admin-propiedades-list" class="grid-propiedades"></div>
+    </div>
+</main>
+
+   <div id="resultados" class="grilla-propiedades">
+    </div>
+
+    <div id="paginacion-controles"></div>
+
+<div class="resultados-count" id="resultados-count"></div>
+
+
+        </div>
+
+  <nav class="auth-section" id="auth-section">
+      <div id="user-info" style="display: none;">
+        <span>Bienvenido, <strong id="username-display"></strong></span>
+        <a href="#" id="btn-show-admin-list">Mis Propiedades</a>
+        <button id="btn-show-form" class="btn-info-primary">Cargar Nueva Propiedad</button>
+        <a href="#" id="btn-logout">Cerrar Sesión</a>
+      </div>
+      <div id="auth-forms">
+        <form id="login-form" class="auth-form">
+          <h3>Zona Agentes - Iniciar Sesión</h3>
+          <input type="text" id="login-username" name="username" placeholder="Usuario" autocomplete="username" required />
+          <input type="password" id="login-password" name="password" placeholder="Contraseña" autocomplete="current-password" required />
+          <button type="submit">Login</button>
+          <p>¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+        </form>
+
+        <form id="register-form" class="auth-form" style="display:none;">
+          <h3>Registrarse</h3>
+          <label for="register-username">Usuario:</label>
+          <input type="text" id="register-username" name="username" placeholder="Usuario" required><br>
+          <label for="register-email">Email:</label>
+          <input type="email" id="register-email" name="email" placeholder="Email" autocomplete="email" required><br>
+          <label for="register-password">Contraseña:</label>
+          <input type="password" id="register-password" name="password" placeholder="Contraseña" autocomplete="new-password" required><br>
+          <button type="submit">Registrar</button>
+          <p>¿Ya tienes cuenta? <a href="#" id="show-login">Iniciar Sesión</a></p>
+        </form>
+      </div>
+    </nav>
+
+  <div id="galleryModal" class="modal">
+    <div class="modal-content-gallery">
+      <span class="close-button" onclick="galleryModal.style.display='none'">&times;</span>
+      <img id="modalImage" src="images/bip.jpg" alt="Imagen de propiedad">
+      <a class="prev" onclick="changeImage(-1)">&#10094;</a>
+      <a class="next" onclick="changeImage(1)">&#10095;</a>
+    </div>
+  </div>
+
+  <div id="modalConfirmacion" class="modal">
+    <div class="modal-content">
+      <h2>Confirmar Búsqueda por Voz</h2>
+      <p id="textoReconocido"></p>
+      <button onclick="confirmarBusqueda()">Sí, buscar</button>
+      <button onclick="cancelarBusqueda()">No, cancelar</button>
+    </div>
+  </div>
+
+  <div id="register-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-button" id="close-register-modal">&times;</span>
+      <h2>Registro de Usuario</h2>
+      <form id="modal-register-form" method="post">
+        <input type="text" id="modal-register-username" placeholder="Usuario" required>
+        <input type="email" id="modal-register-email" name="email" placeholder="Email" autocomplete="email" required><br>
+        <input type="password" id="modal-register-password" placeholder="Contraseña" autocomplete="new-password" required>
+        <button type="submit">Registrarse</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+  <script src="propiedadesService.js"></script>
+  <script src="interfaz.js"></script>
+  <script src="admin.js"></script>
+  <script src="utilidades.js"></script>
+  <script src="ads.js"></script>
+  <script src="voz.js"></script>
+  
+</body>
+</html>
